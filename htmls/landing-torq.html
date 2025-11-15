@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Momo+Trust+Display&family=Montserrat:wght@100..900&family=Tagesschrift&display=swap" rel="stylesheet">
+    <title>Torq Studio - Your Digital Debut Awaits</title>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'momo': ['Momo Trust Display', 'sans-serif'],
+                    },
+                    colors: {
+                        'torq-dark': '#15162b',
+                        'torq-teal': '#00CED1',
+                        'torq-blue': '#007BFF',
+                        'torq-gray': '#C0C0C0',
+                        'torq-light': '#F5F5F5',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-15px) rotate(2deg); }
+            66% { transform: translateY(-10px) rotate(-2deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .animate-slide-in-left {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .animate-slide-in-right {
+            animation: slideIn 0.8s ease-out reverse;
+        }
+
+        .floating-card-1 {
+            top: 5%;
+            right: 15%;
+            width: 320px;
+            animation-delay: 0s;
+        }
+
+        .floating-card-2 {
+            top: 35%;
+            right: 5%;
+            width: 280px;
+            animation-delay: 2s;
+        }
+
+        .floating-card-3 {
+            bottom: 15%;
+            right: 20%;
+            width: 300px;
+            animation-delay: 4s;
+        }
+    </style>
+</head>
+<body class="bg-torq-dark text-gray-100 overflow-x-hidden font-sans">
+    <!-- Header Section - First Image Structure -->
+    <section class="min-h-screen flex flex-col justify-center items-start relative overflow-hidden">
+        <!-- Hero Video Section -->
+        <div class="relative w-full overflow-hidden py-[200px]">
+            <video autoplay muted loop playsinline class="absolute top-0 left-0 w-full h-full object-cover z-0">
+                <!-- <source src="../media/hero-vid-1.mp4" type="video/mp4"> -->
+            </video>
+            <div class="max-w-[1400px] mx-auto px-10 relative z-[2]">
+                <h1 class="mx-auto text-6xl font-bold leading-tight text-white mb-12 max-w-[900px] text-center [text-shadow:2px_2px_8px_rgba(0,0,0,0.5)] animate-fade-in-up font-momo">
+                    Your website is your 
+                    <span class="block mt-2.5">first impression</span>
+                    <span class="block mt-2.5">Lets make it unforgettable</span>
+                </h1>
+    
+                <div class="flex gap-5 items-center justify-center w-full max-w-[900px] mx-auto mt-24 animate-fade-in-up" style="animation-delay: 0.2s">
+                    <input type="text" class="flex-1 py-6 px-9 text-lg bg-torq-light border-2 border-gray-300 rounded-lg shadow-md outline-none transition-all duration-300 focus:border-[#89bcdf] focus:shadow-[0_6px_12px_rgba(0,206,209,0.2)]" placeholder="Here's my idea...">
+                    <button class="py-6 px-11 bg-[#7f83c4] text-white border-none rounded-lg text-lg font-semibold cursor-pointer shadow-[0_4px_8px_rgba(0,206,209,0.3)] transition-all duration-300 hover:bg-[#00b8bb] hover:-translate-y-0.5 hover:shadow-[0_6px_12px_rgba(0,206,209,0.4)]">Describe your vision...</button>
+                </div>
+            </div>
+        </div>
+       
+        <!-- Question Section -->
+        <div class="max-w-[1400px] mx-auto px-10">
+            <div class="mt-20 flex gap-16 w-full max-w-[900px] animate-fade-in-up" style="animation-delay: 0.4s">
+                <div class="text-6xl font-bold text-torq-teal leading-tight flex-shrink-0 [text-shadow:2px_2px_8px_rgba(0,0,0,0.5)] animate-fade-in-up font-momo">
+                    If you<br>
+                    are a..
+                </div>
+                <div class="relative w-full h-[800px] mt-16">
+                    <div class="absolute floating-card-1 bg-torq-gray rounded-xl p-12 text-center shadow-lg animate-float cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-105 hover:shadow-xl brand-box active" style="animation-delay: 0.3s">
+                        <div class="text-5xl font-bold text-torq-light mb-4">Brand</div>
+                        <div class="text-xl text-torq-light leading-snug">building<br>their digital<br>debut</div>
+                    </div>
+                    <div class="absolute floating-card-2 bg-torq-gray rounded-xl p-12 text-center shadow-lg animate-float cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-105 hover:shadow-xl brand-box" style="animation-delay: 0.5s">
+                        <div class="text-5xl font-bold text-torq-light mb-4">Brand</div>
+                        <div class="text-xl text-torq-light leading-snug">building<br>their digital<br>debut</div>
+                    </div>
+                    <div class="absolute floating-card-3 bg-torq-gray rounded-xl p-12 text-center shadow-lg animate-float cursor-pointer transition-all duration-300 hover:-translate-y-2 hover:scale-105 hover:shadow-xl brand-box" style="animation-delay: 0.7s">
+                        <div class="text-5xl font-bold text-torq-light mb-4">Brand</div>
+                        <div class="text-xl text-torq-light leading-snug">building<br>their digital<br>debut</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Section - Second Image Structure -->
+    <section class="py-24 bg-transparent">
+        <div class="max-w-[1400px] mx-auto px-10">
+            <h2 class="text-5xl font-bold text-torq-teal text-center mb-10 animate-fade-in-up">Looking for a..</h2>
+            <p class="text-3xl font-bold text-torq-teal text-center mb-20 animate-fade-in-up" style="animation-delay: 0.2s">We will help you..</p>
+
+            <div class="max-w-[1200px] mx-auto">
+                <div class="flex items-center gap-10 mb-16 p-10 transition-all duration-300 rounded-[15px] hover:bg-white/30 animate-fade-in-up animate-slide-in-left" style="animation-delay: 0.3s">
+                    <div class="flex-shrink-0 w-[150px] h-[150px] bg-torq-gray rounded-xl shadow-md"></div>
+                    <div class="text-2xl font-semibold text-torq-light leading-relaxed flex-1">Give you the digital<br>stage you deserve</div>
+                </div>
+
+                <div class="flex items-center gap-10 mb-16 p-10 transition-all duration-300 rounded-[15px] hover:bg-white/30 animate-fade-in-up animate-slide-in-right flex-row-reverse" style="animation-delay: 0.5s">
+                    <div class="flex-shrink-0 w-[200px] h-[200px] relative">
+                        <div class="absolute top-0 left-0 w-[120px] h-[120px] bg-torq-gray rounded-xl"></div>
+                        <div class="absolute bottom-0 left-1/2 w-[120px] h-[120px] bg-torq-gray rounded-xl"></div>
+                    </div>
+                    <div class="text-2xl font-semibold text-torq-light leading-relaxed flex-1">Tailor solutions for your<br>business to generate<br>leads</div>
+                </div>
+
+                <div class="flex items-center gap-10 mb-16 p-10 transition-all duration-300 rounded-[15px] hover:bg-white/30 animate-fade-in-up animate-slide-in-left" style="animation-delay: 0.7s">
+                    <div class="flex-shrink-0 w-[150px] h-[150px] bg-torq-gray rounded-xl shadow-md"></div>
+                    <div class="text-2xl font-semibold text-torq-light leading-relaxed flex-1">automate your<br>boring work</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Interactive brand box selection
+        document.querySelectorAll('.brand-box').forEach((box, index) => {
+            box.addEventListener('click', function() {
+                document.querySelectorAll('.brand-box').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Smooth scroll effect
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Input field interaction
+        const inputField = document.querySelector('input[type="text"]');
+        const submitBtn = document.querySelector('button');
+
+        submitBtn.addEventListener('click', function() {
+            const inputValue = inputField.value.trim();
+            if (inputValue) {
+                alert('Thank you for your message! We\'ll get back to you soon.');
+                inputField.value = '';
+            } else {
+                inputField.focus();
+            }
+        });
+
+        inputField.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                submitBtn.click();
+            }
+        });
+
+        // Add animation classes when elements come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect on brand boxes
+        document.addEventListener('mousemove', (e) => {
+            const boxes = document.querySelectorAll('.brand-box');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            boxes.forEach((box, index) => {
+                const speed = (index % 3 + 1) * 3;
+                const xMove = (x - 0.5) * speed;
+                const yMove = (y - 0.5) * speed;
+                box.style.transform = `translate(${xMove}px, ${yMove}px)`;
+            });
+        });
+
+        // Add active state styling
+        const style = document.createElement('style');
+        style.textContent = `
+            .brand-box.active {
+                border: 3px solid #007BFF;
+                padding: 70px 50px;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torq Studio | Software. Strategy. Style.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: #0d0d0f;
+      color: #f4f4f4;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      padding: 1.5rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(13, 13, 15, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    header h1 {
+      font-size: 1.7rem;
+      color: #00bcd4;
+      letter-spacing: 1px;
+    }
+
+    nav a {
+      margin: 0 1rem;
+      color: #ccc;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 10%;
+      background: radial-gradient(circle at top left, #1c1c1e, #0d0d0f 60%);
+    }
+
+    .hero h2 {
+      font-size: 3.2rem;
+      color: #fff;
+      line-height: 1.2;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero p {
+      color: #aaa;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin-top: 1rem;
+      animation: fadeInUp 1.4s ease;
+    }
+
+    .cta-btn {
+      margin-top: 2rem;
+      padding: 1rem 2.2rem;
+      background: #00bcd4;
+      border: none;
+      border-radius: 40px;
+      color: #000;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: fadeInUp 1.8s ease;
+    }
+
+    .cta-btn:hover {
+      background: #00eaff;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 6rem 8%;
+      text-align: center;
+    }
+
+    section h3 {
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    section p {
+      color: #aaa;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: #161618;
+      padding: 2rem;
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .service-card h4 {
+      color: #00bcd4;
+      margin-bottom: 0.8rem;
+      font-size: 1.3rem;
+    }
+
+    /* Process */
+    .process {
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .step {
+      background: #18181b;
+      padding: 1.8rem;
+      border-radius: 12px;
+      width: 240px;
+      text-align: left;
+      position: relative;
+    }
+
+    .step::before {
+      content: attr(data-step);
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      background: #00bcd4;
+      color: #000;
+      border-radius: 50%;
+      width: 35px;
+      height: 35px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    /* Works */
+    .works {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .work-item {
+      background: #161618;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .work-item:hover {
+      transform: scale(1.03);
+    }
+
+    .work-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .work-item p {
+      padding: 1rem;
+      color: #ccc;
+    }
+
+    footer {
+      background: #0a0a0b;
+      padding: 2rem;
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 2.3rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Torq Studio</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#works">Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>We Solve Problems.<br>We Build Digital Power.</h2>
+    <p>At Torq Studio, we design intelligent software, generate leads, and amplify your digital presence — blending strategy, creativity, and technology in perfect sync.</p>
+    <button class="cta-btn">Let’s Collaborate</button>
+  </section>
+
+  <section id="about">
+    <h3>About Us</h3>
+    <p>Torq Studio is a collective of developers, designers, and innovators on a mission to create meaningful digital experiences.  
+    We turn challenges into solutions and ideas into interfaces that inspire.</p>
+  </section>
+
+  <section id="services">
+    <h3>Our Services</h3>
+    <div class="services">
+      <div class="service-card">
+        <h4>Custom Software Development</h4>
+        <p>From full-stack applications to powerful automations — we build systems that scale with your business.</p>
+      </div>
+      <div class="service-card">
+        <h4>Lead Generation Strategy</h4>
+        <p>We craft intelligent funnels and automation flows that attract, engage, and convert high-quality leads.</p>
+      </div>
+      <div class="service-card">
+        <h4>UX/UI & Branding</h4>
+        <p>Beautifully functional designs that speak your brand’s language and deliver seamless user experiences.</p>
+      </div>
+      <div class="service-card">
+        <h4>Web Presence & SEO</h4>
+        <p>We optimize your digital footprint so your audience finds you — and remembers you.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <h3>Our Process</h3>
+    <div class="process">
+      <div class="step" data-step="1">
+        <h4>Discover</h4>
+        <p>We dive deep into your goals, challenges, and vision to shape the right solution.</p>
+      </div>
+      <div class="step" data-step="2">
+        <h4>Design</h4>
+        <p>Wireframes, prototypes, and UX magic — everything begins to take visual shape here.</p>
+      </div>
+      <div class="step" data-step="3">
+        <h4>Develop</h4>
+        <p>Our engineers bring it all to life with clean, efficient, and scalable code.</p>
+      </div>
+      <div class="step" data-step="4">
+        <h4>Deploy & Grow</h4>
+        <p>We launch, analyze, and optimize — ensuring long-term success and evolution.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <h3>Our Works</h3>
+    <div class="works">
+      <div class="work-item">
+        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Work 1">
+        <p>AI-Powered Lead Dashboard</p>
+      </div>
+      <div class="work-item">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" alt="Work 2">
+        <p>Full-Stack CRM Automation Suite</p>
+      </div>
+      <div class="work-item">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Work 3">
+        <p>Modern Portfolio Website for Creators</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <p>Let's build something extraordinary together 💫</p>
+    <p>Contact us: <a href="mailto:hello@torqstudio.com" style="color:#00bcd4;text-decoration:none;">hello@torqstudio.com</a></p>
+    <br>
+    <p>© 2025 Torq Studio. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth nav scroll
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

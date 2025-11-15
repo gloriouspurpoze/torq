@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Torq Studio | Software. Strategy. Style.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0e0e10;
+      color: #f4f4f4;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      background: rgba(14, 14, 16, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      color: #00bcd4;
+    }
+
+    nav a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: #ccc;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #00bcd4;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 0 10%;
+    }
+
+    .hero h2 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      color: #fff;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: 1.2rem;
+      color: #aaa;
+      max-width: 600px;
+      animation: fadeInUp 1.4s ease-out;
+    }
+
+    .cta-btn {
+      margin-top: 2rem;
+      padding: 0.9rem 2rem;
+      background: #00bcd4;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #000;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      animation: fadeInUp 1.8s ease-out;
+    }
+
+    .cta-btn:hover {
+      background: #00eaff;
+      transform: translateY(-3px);
+    }
+
+    section {
+      padding: 6rem 10%;
+      text-align: center;
+    }
+
+    section h3 {
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .feature-card {
+      background: #161618;
+      padding: 2rem;
+      border-radius: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-card h4 {
+      color: #00bcd4;
+      margin-bottom: 0.8rem;
+    }
+
+    footer {
+      background: #0a0a0b;
+      padding: 2rem;
+      text-align: center;
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Torq Studio</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>We Solve Problems. <br>We Build Digital Power.</h2>
+    <p>From ideas to impact — Torq Studio crafts intelligent software, generates leads, and amplifies your digital presence with design that speaks and code that delivers.</p>
+    <button class="cta-btn">Let's Build Something</button>
+  </section>
+
+  <section id="services">
+    <h3>What We Do</h3>
+    <div class="features">
+      <div class="feature-card">
+        <h4>Software Solutions</h4>
+        <p>Custom-built apps and automations tailored to your business goals. Clean, scalable, and efficient.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Lead Generation</h4>
+        <p>We design funnels that convert clicks into conversations, turning browsers into believers.</p>
+      </div>
+      <div class="feature-card">
+        <h4>Digital Presence</h4>
+        <p>Bold branding, smooth UX, and creative storytelling — all crafted to make your mark online.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h3>About Torq Studio</h3>
+    <p>We’re a collective of designers, developers, and dreamers who believe in creating software that moves people — visually, emotionally, and strategically.</p>
+  </section>
+
+  <footer>
+    © 2025 Torq Studio. All Rights Reserved.
+  </footer>
+
+  <script>
+    // Add smooth scrolling
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(link.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talk Studio | Digital Excellence</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2A2D43;
+            --secondary: #5D5F7E;
+            --accent: #FF6B6B;
+            --light: #F7F7F7;
+            --dark: #1A1C2B;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: var(--accent);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            z-index: -1;
+        }
+
+        .code-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(42, 45, 67, 0.3) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(42, 45, 67, 0.3) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(42, 45, 67, 0.2) 0%, transparent 20%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-device {
+            width: 600px;
+            height: 350px;
+            margin: 0 auto 50px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .hero-device::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: var(--primary);
+            border-radius: 20px 20px 0 0;
+        }
+
+        .hero-device::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 0 5px rgba(42, 45, 67, 0.1);
+        }
+
+        .hero-text {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            color: var(--primary);
+        }
+
+        .hero-text span {
+            color: var(--accent);
+        }
+
+        .hero-subtext {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Who Section */
+        .who {
+            background: white;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .who-container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .who-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .who-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .who-card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .who-card.active::before {
+            transform: scaleX(1);
+        }
+
+        .who-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .who-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .who-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .who-card p {
+            color: var(--secondary);
+        }
+
+        /* Solutions Section */
+        .solutions {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--dark) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .solutions::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 50%);
+        }
+
+        .solutions-title {
+            color: white;
+        }
+
+        .solutions-title::after {
+            background: white;
+        }
+
+        .solutions-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .solutions-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .solutions-text p {
+            margin-bottom: 25px;
+        }
+
+        .solutions-features {
+            list-style: none;
+        }
+
+        .solutions-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .solutions-features li i {
+            color: var(--accent);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .solutions-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stage {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: rotate 20s linear infinite;
+        }
+
+        .stage::before {
+            content: '';
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: rotate 15s linear infinite reverse;
+        }
+
+        .stage-item {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary);
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .stage-item:hover {
+            transform: scale(1.1);
+            background: var(--accent);
+            color: white;
+        }
+
+        .stage-item:nth-child(1) {
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .stage-item:nth-child(2) {
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .stage-item:nth-child(3) {
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+        }
+
+        .stage-item:nth-child(4) {
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Next Sections Preview */
+        .next-sections {
+            background: white;
+            text-align: center;
+        }
+
+        .next-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+
+        .next-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .next-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .next-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .next-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .next-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .next-card p {
+            color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .solutions-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-device {
+                width: 90%;
+                height: 300px;
+            }
+            
+            .hero-text {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .hero-text {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .who-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stage {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .stage-item {
+                width: 60px;
+                height: 60px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Talk<span>Studio</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#who">Who We Serve</a></li>
+                    <li><a href="#solutions">Solutions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="code-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-device">
+                <h1 class="hero-text">Your website is your first impression<br><span>Let's make it unforgettable</span></h1>
+            </div>
+            <p class="hero-subtext">We create digital experiences that captivate your audience and drive results through innovative design and cutting-edge technology.</p>
+            <a href="#who" class="cta-button">Discover How</a>
+        </div>
+    </section>
+
+    <!-- Who Section -->
+    <section class="who" id="who">
+        <div class="container">
+            <h2 class="section-title">Who We Serve</h2>
+            <div class="who-container">
+                <div class="who-card active">
+                    <div class="who-icon"><i class="fas fa-trademark"></i></div>
+                    <h3>Brands</h3>
+                    <p>Looking to establish a powerful digital presence that reflects your unique identity and values.</p>
+                </div>
+                <div class="who-card">
+                    <div class="who-icon"><i class="fas fa-briefcase"></i></div>
+                    <h3>Businesses</h3>
+                    <p>Seeking software solutions to streamline operations, increase efficiency, and drive growth.</p>
+                </div>
+                <div class="who-card">
+                    <div class="who-icon"><i class="fas fa-palette"></i></div>
+                    <h3>Creatives</h3>
+                    <p>Wanting to build an online portfolio that showcases your talent and attracts the right opportunities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions" id="solutions">
+        <div class="container">
+            <h2 class="section-title solutions-title">Where We Come In</h2>
+            <div class="solutions-content">
+                <div class="solutions-text">
+                    <p>We give you the stage you deserve with tailored solutions designed to elevate your digital presence.</p>
+                    <p>Our comprehensive approach ensures your digital assets work together seamlessly to achieve your goals.</p>
+                    <ul class="solutions-features">
+                        <li><i class="fas fa-check-circle"></i> Generate qualified leads with strategic design</li>
+                        <li><i class="fas fa-check-circle"></i> Automate repetitive tasks with custom scripts</li>
+                        <li><i class="fas fa-check-circle"></i> Full authority from development to deployment</li>
+                        <li><i class="fas fa-check-circle"></i> Ongoing support and optimization</li>
+                    </ul>
+                    <a href="#contact" class="cta-button">Start Your Project</a>
+                </div>
+                <div class="solutions-visual">
+                    <div class="stage">
+                        <div class="stage-item">Design</div>
+                        <div class="stage-item">Develop</div>
+                        <div class="stage-item">Deploy</div>
+                        <div class="stage-item">Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Next Sections Preview -->
+    <section class="next-sections">
+        <div class="container">
+            <h2 class="next-title">What Comes Next</h2>
+            <div class="next-grid">
+                <div class="next-card">
+                    <div class="next-icon"><i class="fas fa-cogs"></i></div>
+                    <h3>Our Process</h3>
+                    <p>Discover our streamlined approach to delivering exceptional digital solutions from concept to launch.</p>
+                </div>
+                <div class="next-card">
+                    <div class="next-icon"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Our Work</h3>
+                    <p>Explore our portfolio of successful projects and see how we've helped businesses like yours.</p>
+                </div>
+                <div class="next-card">
+                    <div class="next-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Testimonials</h3>
+                    <p>Hear from our satisfied clients about their experience working with our team.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Talk Studio</h3>
+                    <p>Creating unforgettable digital experiences that drive results and establish lasting impressions.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-dribbble"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#who">Who We Serve</a></li>
+                        <li><a href="#solutions">Solutions</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Design</a></li>
+                        <li><a href="#">Development</a></li>
+                        <li><a href="#">Automation</a></li>
+                        <li><a href="#">Brand Strategy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><a href="mailto:hello@talkstudio.com">hello@talkstudio.com</a></li>
+                        <li><a href="tel:+11234567890">+1 (123) 456-7890</a></li>
+                        <li><a href="#">Book a Consultation</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Talk Studio. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animation for Who We Serve section
+        document.addEventListener('DOMContentLoaded', function() {
+            const whoCards = document.querySelectorAll('.who-card');
+            
+            // Initially activate first card
+            whoCards[0].classList.add('active');
+            
+            // Animate cards in sequence
+            let index = 1;
+            const interval = setInterval(() => {
+                if (index < whoCards.length) {
+                    whoCards[index].classList.add('active');
+                    index++;
+                } else {
+                    clearInterval(interval);
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>
